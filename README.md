@@ -1,36 +1,30 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Raga — Personal Coaching, Made for Batam
 
-## Getting Started
+Marketplace demo untuk menemukan personal coach berbagai olahraga di Batam, mengatur jadwal dan lokasi sesi, serta melacak pesanan.
 
-First, run the development server:
+## Menjalankan aplikasi
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Buka [http://localhost:3000](http://localhost:3000). Pemeriksaan proyek: `npm run lint` dan `npm run build`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Fitur
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Landing page manfaat private coaching dan katalog coach berdasarkan olahraga.
+- Form booking untuk memilih coach, tanggal, waktu, dan area di Batam.
+- Registrasi/login pelanggan dan halaman pelacakan pesanan.
+- Dashboard admin untuk melihat pesanan dan mengubah statusnya.
+- Akun demo admin: `admin@raga.id` / `admin123`. Pelanggan dapat membuat akun dari formulir masuk.
 
-## Learn More
+## Batasan demo
 
-To learn more about Next.js, take a look at the following resources:
+Data akun, sesi, dan pesanan disimpan di `localStorage` browser agar alur dapat dicoba tanpa layanan eksternal. Ini bukan autentikasi atau penyimpanan produksi: kata sandi dan role tidak aman di penyimpanan client, dan data tidak dibagikan antarperangkat. Sebelum deployment, ganti model demo dengan database serta autentikasi server-side, hash kata sandi, dan pemeriksaan otorisasi di setiap mutasi.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Pembagian MVC
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `app/`: route Next.js untuk beranda, login, dan dashboard.
+- `controllers/`: validasi booking, alur autentikasi demo, query katalog, dan otorisasi perubahan status.
+- `models/`: data coach dan aturan akses katalog, akun, sesi, serta pesanan.
+- `views/`: komponen UI landing page, form auth, dan dashboard.
