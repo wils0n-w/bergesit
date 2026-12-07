@@ -13,10 +13,13 @@ Buka [http://localhost:3000](http://localhost:3000). Pemeriksaan proyek: `npm ru
 ## Fitur
 
 - Landing page manfaat private coaching dan katalog coach berdasarkan olahraga.
-- Form booking untuk memilih coach, tanggal, waktu, dan area di Batam.
+- Form booking pelanggan untuk memilih coach, tanggal, waktu, dan area di Batam; akun Coach dan Admin tidak dapat memesan sesi.
+- Coach melampirkan foto bukti sebelum menandai sesi selesai; foto dapat dilihat dari riwayat pesanan.
 - Registrasi/login pelanggan dan halaman pelacakan pesanan.
-- Dashboard admin untuk melihat pesanan dan mengubah statusnya.
-- Akun demo admin: `admin@raga.id` / `admin123`. Pelanggan dapat membuat akun dari formulir masuk.
+- Dashboard admin untuk melihat pesanan, membuat akun User, serta membuat, mengedit, dan menghapus profil Coach beserta akun terkait.
+- Pendaftaran Coach mandiri dilanjutkan ke halaman setup profil; profil yang disimpan langsung masuk ke katalog dan halaman coach.
+- Setiap coach katalog terhubung ke akun berdasarkan email; profil baru langsung muncul di katalog dan kategori olahraganya.
+- Akun demo: User `user@gmail.com` / `password`, Coach Padel `coach@gmail.com` / `password`, dan Admin `admin@gmail.com` / `password`. Coach seed lainnya memakai alamat `nama@coach.raga.demo` dan kata sandi `password`; daftar akun lengkap tersedia di dashboard admin. Pelanggan atau coach baru juga dapat membuat akun dari formulir masuk.
 
 ## Batasan demo
 
