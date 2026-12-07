@@ -10,6 +10,8 @@ npm run dev
 
 Buka [http://localhost:3000](http://localhost:3000). Pemeriksaan proyek: `npm run lint` dan `npm run build`.
 
+Data awal aplikasi tersedia di `data/database.json`, jadi katalog coach dan akun demo ikut tersedia saat repository di-clone tanpa konfigurasi layanan database tambahan.
+
 ## Fitur
 
 - Landing page manfaat private coaching dan katalog coach berdasarkan olahraga.
@@ -23,7 +25,7 @@ Buka [http://localhost:3000](http://localhost:3000). Pemeriksaan proyek: `npm ru
 
 ## Batasan demo
 
-Data akun, sesi, dan pesanan disimpan di `localStorage` browser agar alur dapat dicoba tanpa layanan eksternal. Ini bukan autentikasi atau penyimpanan produksi: kata sandi dan role tidak aman di penyimpanan client, dan data tidak dibagikan antarperangkat. Sebelum deployment, ganti model demo dengan database serta autentikasi server-side, hash kata sandi, dan pemeriksaan otorisasi di setiap mutasi.
+File `data/database.json` hanya berisi data awal akun demo dan katalog coach. Perubahan data akun, sesi, dan pesanan tetap disimpan di `localStorage` browser agar alur dapat dicoba tanpa layanan eksternal. Ini bukan autentikasi atau penyimpanan produksi: kata sandi dan role tidak aman di penyimpanan client, dan data tidak dibagikan antarperangkat. Sebelum deployment, ganti model demo dengan database serta autentikasi server-side, hash kata sandi, dan pemeriksaan otorisasi di setiap mutasi.
 
 ## Pembagian MVC
 

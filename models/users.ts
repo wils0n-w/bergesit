@@ -1,4 +1,5 @@
-import { coaches as seededCoaches, getCoachByEmail, removeCoachByEmail } from "@/models/coaches";
+import database from "@/data/database.json";
+import { coaches as seededCoaches, removeCoachByEmail } from "@/models/coaches";
 
 export type UserRole = "user" | "coach" | "admin";
 
@@ -11,6 +12,8 @@ export type AppUser = {
 export type StoredUser = AppUser & { password: string };
 
 export type AdminUserInput = { name: string; email: string; password: string; role: UserRole };
+
+const seededAccounts = database.accounts as StoredUser[];
 
 const SESSION_KEY = "raga.session.v1";
 const USERS_KEY = "raga.users.v1";
@@ -26,17 +29,10 @@ function readRegisteredUsers(): StoredUser[] {
 
 export function findUser(email: string, password: string, selectedRole?: UserRole): AppUser | null {
   const normalizedEmail = email.trim().toLowerCase();
-  if (normalizedEmail === "admin@gmail.com" && password === "password") {
-    return { name: "Admin Raga", email: normalizedEmail, role: "admin" };
-  }
-  if (normalizedEmail === "user@gmail.com" && password === "password") {
-    if (selectedRole && selectedRole !== "user") return null;
-    return { name: "Demo User", email: normalizedEmail, role: "user" };
-  }
-  const seededCoach = getCoachByEmail(normalizedEmail);
-  if (seededCoach && password === "password") {
-    if (selectedRole && selectedRole !== "coach") return null;
-    return { name: seededCoach.name, email: normalizedEmail, role: "coach" };
+  const seededAccount = seededAccounts.find((item) => item.email === normalizedEmail && item.password === password);
+  if (seededAccount) {
+    if (selectedRole && seededAccount.role !== selectedRole) return null;
+    return { name: seededAccount.name, email: normalizedEmail, role: seededAccount.role };
   }
   const user = readRegisteredUsers().find((item) => item.email === normalizedEmail && item.password === password);
   if (user) {
